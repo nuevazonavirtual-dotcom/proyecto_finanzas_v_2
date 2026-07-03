@@ -1,0 +1,59 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "User profile information and settings",
+      "type": "object",
+      "properties": {
+        "displayName": { "type": "string", "description": "User's full name" },
+        "email": { "type": "string", "description": "User's email address" },
+        "photoURL": { "type": "string", "description": "Link to user's profile picture" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Account creation timestamp" }
+      },
+      "required": ["email", "createdAt"]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "A single financial transaction",
+      "type": "object",
+      "properties": {
+        "amount": { "type": "number" },
+        "category": { "type": "string" },
+        "description": { "type": "string" },
+        "date": { "type": "string", "format": "date-time" },
+        "icon": { "type": "string" },
+        "userId": { "type": "string" },
+        "type": { "type": "string", "enum": ["income", "expense"] },
+        "paymentMethod": { "type": "string" }
+      },
+      "required": ["amount", "category", "date", "userId", "type", "paymentMethod"]
+    },
+    "Budget": {
+      "title": "Budget Configuration",
+      "description": "User's budget structure",
+      "type": "object",
+      "properties": {
+        "monthlyIncome": { "type": "object" },
+        "fixedExpenses": { "type": "object" },
+        "savings": { "type": "object" },
+        "debts": { "type": "object" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["monthlyIncome", "fixedExpenses", "savings", "debts"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile document"
+    },
+    "/users/{userId}/budget/config": {
+      "schema": "Budget",
+      "description": "User's global budget configuration"
+    },
+    "/users/{userId}/transactions/{transactionId}": {
+      "schema": "Transaction",
+      "description": "User's financial transactions"
+    }
+  }
+}
